@@ -1,3 +1,3 @@
 # AI use disclosure
 
-AI assistance was used to draft the project structure, implementation, tests, and documentation. The student should review the code, run it locally, confirm the variant rules with the instructor, and be ready to explain each module during the defense.
+AI assistance was used to draft the project structure, Node.js implementation, tests, and README. I should review the code, run it locally, and be ready to explain the calculation and each module during the defense.
