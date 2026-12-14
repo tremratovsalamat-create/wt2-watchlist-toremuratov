@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch Time Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Watch Time Calculator</h1>
+      <p>Variant 7: Movie and TV Watchlist</p>
+    </header>
+
+    <!--RESULT_CARD-->
+
+    <section id="calculator">
+      <!--VALIDATION_ERRORS-->
+      <h2>Enter your watch plan</h2>
+      <form action="/calculate" method="post">
+        <label for="episodes">Number of episodes</label>
+        <input id="episodes" name="episodes" type="number" min="1" max="10000" step="1" required value="<%=episodes%>">
+
+        <label for="episodeLengthMin">Episode length in minutes</label>
+        <input id="episodeLengthMin" name="episodeLengthMin" type="number" min="1" max="600" step="1" required value="<%=episodeLengthMin%>">
+
+        <label for="hoursPerDay">Hours available each day</label>
+        <input id="hoursPerDay" name="hoursPerDay" type="number" min="0.5" max="24" step="0.5" required value="<%=hoursPerDay%>">
+
+        <label for="startDate">Start date</label>
+        <input id="startDate" name="startDate" type="date" required value="<%=startDate%>">
+
+        <button type="submit">Calculate</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Calculation</h2>
+      <p>Total hours = episodes × episode length ÷ 60.</p>
+      <p>Days needed = total hours ÷ hours available each day, rounded up.</p>
+      <p><a href="/api/history">See calculation history</a></p>
+    </section>
+
+    <footer>Salamat Toremuratov · Student ID: 253540</footer>
+  </main>
+</body>
+</html>
