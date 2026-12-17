@@ -48,7 +48,6 @@ Unknown paths return 404. Unsupported methods on known paths return 405 with an 
 - `tests/` — calculator and validation tests
 - `data/history.json` — saved calculations
 
-## Screenshots for LMS
 
 Before submitting, add screenshots in a `screenshots/` folder: the form, a successful result, a 400 validation page, and the `/api/calculate` JSON response in Postman or a browser. Use invalid data with curl for the 400 example if the browser's built-in form checks block submission.
 
