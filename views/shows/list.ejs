@@ -1,0 +1,82 @@
+<%- include('../partials/header', { title: 'Shows' }) %>
+    <header>
+      <h1>Watchlist</h1>
+      <p><%= total %> <%= total === 1 ? 'show' : 'shows' %> found</p>
+    </header>
+
+    <% if (locals.msg) { %><div class="flash" role="status"><%= msg %></div><% } %>
+
+    <section>
+      <form class="filters" method="get" action="/shows">
+        <div>
+          <label for="q">Search</label>
+          <input id="q" name="q" type="search" maxlength="100" value="<%= params.q %>" placeholder="Title, genre or notes">
+        </div>
+        <div>
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option value="">All</option>
+            <% enums.statuses.forEach(s => { %><option value="<%= s %>" <%= params.status === s ? 'selected' : '' %>><%= s %></option><% }) %>
+          </select>
+        </div>
+        <div>
+          <label for="sort">Sort by</label>
+          <select id="sort" name="sort">
+            <% Object.entries(enums.sortLabels).forEach(([key, label]) => { %><option value="<%= key %>" <%= params.sort === key ? 'selected' : '' %>><%= label %></option><% }) %>
+          </select>
+        </div>
+        <div>
+          <label for="order">Order</label>
+          <select id="order" name="order">
+            <option value="asc" <%= params.order === 'asc' ? 'selected' : '' %>>Ascending</option>
+            <option value="desc" <%= params.order === 'desc' ? 'selected' : '' %>>Descending</option>
+          </select>
+        </div>
+        <div>
+          <label for="limit">Per page</label>
+          <select id="limit" name="limit">
+            <% [6, 12, 24, 48].forEach(n => { %><option value="<%= n %>" <%= params.limit === n ? 'selected' : '' %>><%= n %></option><% }) %>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="submit">Apply</button>
+          <a href="/shows">Reset</a>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <p><a class="button-link" href="/shows/new">+ Add show</a></p>
+      <% if (items.length === 0) { %>
+        <p>No shows match your search.</p>
+      <% } else { %>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Title</th><th>Type</th><th>Genres</th><th>Year</th><th>Status</th><th>Rating</th></tr>
+          </thead>
+          <tbody>
+            <% items.forEach(item => { %>
+            <tr>
+              <td><a href="/shows/<%= item.id %>"><%= item.title %></a></td>
+              <td><%= item.type %></td>
+              <td><%= item.genres.join(', ') %></td>
+              <td><%= item.year %></td>
+              <td><span class="badge status-<%= item.status %>"><%= item.status %></span></td>
+              <td><%= item.rating == null ? '–' : item.rating + '/10' %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <% } %>
+
+      <% if (pages > 1) { %>
+      <nav class="pagination" aria-label="Pages">
+        <% if (params.page > 1) { %><a href="<%= pageUrl(params.page - 1) %>">← Previous</a><% } else { %><span>← Previous</span><% } %>
+        <span>Page <%= params.page %> of <%= pages %></span>
+        <% if (params.page < pages) { %><a href="<%= pageUrl(params.page + 1) %>">Next →</a><% } else { %><span>Next →</span><% } %>
+      </nav>
+      <% } %>
+    </section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,69 @@
+<%- include('../partials/header', { title: mode === 'edit' ? 'Edit show' : 'New show' }) %>
+    <header>
+      <h1><%= mode === 'edit' ? 'Edit show' : 'Add a show' %></h1>
+      <p>Fields marked * are required.</p>
+    </header>
+
+    <section>
+      <% if (formError) { %>
+      <div class="error" role="alert">
+        <strong><%= formError %></strong>
+        <% if (Object.keys(errors).length) { %>
+        <ul class="errors">
+          <% Object.values(errors).forEach(message => { %><li><%= message %></li><% }) %>
+        </ul>
+        <% } %>
+      </div>
+      <% } %>
+
+      <form method="post" action="<%= action %>" novalidate>
+        <% Object.entries(schema).forEach(([name, rule]) => {
+             const message = errors[name];
+             const value = values[name] === null || values[name] === undefined ? '' : values[name]; %>
+
+        <% if (rule.type === 'array') { %>
+        <% const chosen = [].concat(value).map(String); %>
+        <fieldset class="checks">
+          <legend><%= rule.label %><%= rule.required ? ' *' : '' %></legend>
+          <% rule.values.forEach(option => { %>
+          <label class="check"><input type="checkbox" name="<%= name %>" value="<%= option %>" <%= chosen.includes(option) ? 'checked' : '' %>> <%= option %></label>
+          <% }) %>
+        </fieldset>
+
+        <% } else { %>
+        <label for="<%= name %>"><%= rule.label %><%= rule.required ? ' *' : '' %></label>
+
+        <% if (rule.type === 'enum') { %>
+        <select id="<%= name %>" name="<%= name %>" <%= rule.required ? 'required' : '' %> <%= message ? 'aria-invalid=true' : '' %>>
+          <% if (!rule.required) { %><option value="">–</option><% } else { %><option value="" disabled <%= value === '' ? 'selected' : '' %>>Choose…</option><% } %>
+          <% rule.values.forEach(option => { %><option value="<%= option %>" <%= String(value) === option ? 'selected' : '' %>><%= option %></option><% }) %>
+        </select>
+
+        <% } else if (rule.multiline) { %>
+        <textarea id="<%= name %>" name="<%= name %>" rows="4" <%= rule.max !== undefined ? 'maxlength=' + rule.max : '' %> <%= message ? 'aria-invalid=true' : '' %>><%= value %></textarea>
+
+        <% } else if (rule.type === 'integer' || rule.type === 'number') { %>
+        <input id="<%= name %>" name="<%= name %>" type="number" step="<%= rule.type === 'integer' ? 1 : 'any' %>"
+               <%= rule.min !== undefined ? 'min=' + rule.min : '' %> <%= rule.max !== undefined ? 'max=' + rule.max : '' %>
+               <%= rule.required ? 'required' : '' %> <%= message ? 'aria-invalid=true' : '' %> value="<%= value %>">
+
+        <% } else if (rule.type === 'date') { %>
+        <input id="<%= name %>" name="<%= name %>" type="date" <%= rule.required ? 'required' : '' %> <%= message ? 'aria-invalid=true' : '' %> value="<%= value %>">
+
+        <% } else { %>
+        <input id="<%= name %>" name="<%= name %>" type="text"
+               <%= rule.min !== undefined ? 'minlength=' + rule.min : '' %> <%= rule.max !== undefined ? 'maxlength=' + rule.max : '' %>
+               <%= rule.required ? 'required' : '' %> <%= message ? 'aria-invalid=true' : '' %> value="<%= value %>">
+        <% } %>
+        <% } %>
+
+        <% if (message) { %><p class="field-error"><%= message %></p><% } %>
+        <% }) %>
+
+        <div class="actions">
+          <button type="submit"><%= mode === 'edit' ? 'Save changes' : 'Create show' %></button>
+          <a href="<%= mode === 'edit' ? action : '/shows' %>">Cancel</a>
+        </div>
+      </form>
+    </section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "7f6b6de3-58f9-4180-b324-30e58e34efb5",
+    "title": "Breaking Bad",
+    "type": "series",
+    "year": 2008,
+    "genres": [
+      "drama",
+      "thriller"
+    ],
+    "status": "done",
+    "episodes": 62,
+    "episodeLengthMin": 47,
+    "rating": 10,
+    "notes": "Added by Salamat Toremuratov (student ID 253540). Best finale I have seen.",
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "52cb181b-707e-435c-9ec6-0b48145d3819",
+    "title": "Inception",
+    "type": "movie",
+    "year": 2010,
+    "genres": [
+      "sci-fi",
+      "thriller"
+    ],
+    "status": "done",
+    "episodes": 1,
+    "episodeLengthMin": 148,
+    "rating": 9,
+    "notes": "Rewatched with friends.",
+    "createdAt": "2026-12-02T09:00:00.000Z",
+    "updatedAt": "2026-12-02T09:00:00.000Z"
+  },
+  {
+    "id": "ab627e3c-bccc-48ea-bda5-3303520d521a",
+    "title": "Severance",
+    "type": "series",
+    "year": 2022,
+    "genres": [
+      "sci-fi",
+      "thriller",
+      "drama"
+    ],
+    "status": "watching",
+    "episodes": 19,
+    "episodeLengthMin": 50,
+    "rating": null,
+    "notes": "Waiting for the next season.",
+    "createdAt": "2026-12-03T09:00:00.000Z",
+    "updatedAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "18aa60cd-3b65-481b-8767-5bcc75c2fa14",
+    "title": "Dune: Part Two",
+    "type": "movie",
+    "year": 2024,
+    "genres": [
+      "sci-fi",
+      "action"
+    ],
+    "status": "plan",
+    "episodes": 1,
+    "episodeLengthMin": 166,
+    "rating": null,
+    "notes": "Watch on a big screen.",
+    "createdAt": "2026-12-04T09:00:00.000Z",
+    "updatedAt": "2026-12-04T09:00:00.000Z"
+  },
+  {
+    "id": "503b0346-9e85-46f7-a86f-251cfcb9890e",
+    "title": "Spirited Away",
+    "type": "movie",
+    "year": 2001,
+    "genres": [
+      "animation",
+      "fantasy"
+    ],
+    "status": "done",
+    "episodes": 1,
+    "episodeLengthMin": 125,
+    "rating": 9,
+    "notes": "",
+    "createdAt": "2026-12-05T09:00:00.000Z",
+    "updatedAt": "2026-12-05T09:00:00.000Z"
+  },
+  {
+    "id": "c57fc17e-63b8-4f8f-8c75-dad0d7655c02",
+    "title": "Chernobyl",
+    "type": "series",
+    "year": 2019,
+    "genres": [
+      "drama",
+      "thriller"
+    ],
+    "status": "done",
+    "episodes": 5,
+    "episodeLengthMin": 65,
+    "rating": 10,
+    "notes": "Short and intense.",
+    "createdAt": "2026-12-06T09:00:00.000Z",
+    "updatedAt": "2026-12-06T09:00:00.000Z"
+  },
+  {
+    "id": "f46f9dc9-ebcb-477a-b801-bca8c5f4567c",
+    "title": "Arcane",
+    "type": "series",
+    "year": 2021,
+    "genres": [
+      "animation",
+      "action",
+      "fantasy"
+    ],
+    "status": "watching",
+    "episodes": 18,
+    "episodeLengthMin": 40,
+    "rating": null,
+    "notes": "",
+    "createdAt": "2026-12-07T09:00:00.000Z",
+    "updatedAt": "2026-12-07T09:00:00.000Z"
+  },
+  {
+    "id": "2b08695f-a408-43ff-8151-efac79b77835",
+    "title": "The Bear",
+    "type": "series",
+    "year": 2022,
+    "genres": [
+      "comedy",
+      "drama"
+    ],
+    "status": "plan",
+    "episodes": 28,
+    "episodeLengthMin": 35,
+    "rating": null,
+    "notes": "Recommended by a classmate.",
+    "createdAt": "2026-12-08T09:00:00.000Z",
+    "updatedAt": "2026-12-08T09:00:00.000Z"
+  },
+  {
+    "id": "3ac00169-f771-41aa-bf37-94415551ce04",
+    "title": "Stranger Things",
+    "type": "series",
+    "year": 2016,
+    "genres": [
+      "fantasy",
+      "thriller"
+    ],
+    "status": "dropped",
+    "episodes": 34,
+    "episodeLengthMin": 55,
+    "rating": 6,
+    "notes": "Lost interest after season 3.",
+    "createdAt": "2026-12-09T09:00:00.000Z",
+    "updatedAt": "2026-12-09T09:00:00.000Z"
+  },
+  {
+    "id": "14530818-5320-432d-af28-0ab51b90e6d2",
+    "title": "Parasite",
+    "type": "movie",
+    "year": 2019,
+    "genres": [
+      "thriller",
+      "drama",
+      "comedy"
+    ],
+    "status": "done",
+    "episodes": 1,
+    "episodeLengthMin": 132,
+    "rating": 9,
+    "notes": "",
+    "createdAt": "2026-12-10T09:00:00.000Z",
+    "updatedAt": "2026-12-10T09:00:00.000Z"
+  },
+  {
+    "id": "49e6c835-45a4-4790-9ee0-8591f95a772f",
+    "title": "Our Planet",
+    "type": "series",
+    "year": 2019,
+    "genres": [
+      "documentary"
+    ],
+    "status": "plan",
+    "episodes": 8,
+    "episodeLengthMin": 50,
+    "rating": null,
+    "notes": "",
+    "createdAt": "2026-12-11T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z"
+  }
+]

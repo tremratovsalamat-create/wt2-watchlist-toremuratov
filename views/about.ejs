@@ -1,0 +1,13 @@
+<%- include('partials/header', { title: 'About' }) %>
+    <header>
+      <h1>About this project</h1>
+    </header>
+    <section>
+      <dl class="details">
+        <dt>Name</dt><dd><%= student.name %></dd>
+        <dt>Student ID</dt><dd><%= student.id %></dd>
+        <dt>Variant</dt><dd><%= student.variant %></dd>
+        <dt>Domain</dt><dd><%= student.domain %></dd>
+      </dl>
+    </section>
+<%- include('partials/footer') %>

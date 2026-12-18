@@ -1,0 +1,51 @@
+<%- include('partials/header', { title: 'Calculator' }) %>
+    <header>
+      <h1>Watch Time Calculator</h1>
+      <p>Estimate how long a series takes to finish.</p>
+    </header>
+
+    <% if (result) { %>
+    <section class="card">
+      <h2>Your watch plan</h2>
+      <div class="result-grid">
+        <div class="metric"><strong><%= result.totalTime %></strong><span>Total watch time</span></div>
+        <div class="metric"><strong><%= result.daysNeeded %> days</strong><span>Days needed</span></div>
+        <div class="metric"><strong><%= result.finishDate %></strong><span>Finish date</span></div>
+        <div class="metric"><span class="badge <%= result.category.replace(' ', '-') %>"><%= result.category %></span><span>Plan category</span></div>
+      </div>
+    </section>
+    <% } %>
+
+    <section>
+      <% if (Object.keys(errors).length) { %>
+      <div class="error" role="alert">
+        <strong>Please correct these fields:</strong>
+        <ul class="errors">
+          <% Object.entries(errors).forEach(([field, message]) => { %><li><%= message %></li><% }) %>
+        </ul>
+      </div>
+      <% } %>
+      <h2>Enter your watch plan</h2>
+      <form action="/calculator" method="get">
+        <label for="episodes">Number of episodes</label>
+        <input id="episodes" name="episodes" type="number" min="1" max="10000" step="1" required value="<%= values.episodes %>">
+
+        <label for="episodeLengthMin">Episode length in minutes</label>
+        <input id="episodeLengthMin" name="episodeLengthMin" type="number" min="1" max="600" step="1" required value="<%= values.episodeLengthMin %>">
+
+        <label for="hoursPerDay">Hours available each day</label>
+        <input id="hoursPerDay" name="hoursPerDay" type="number" min="0.5" max="24" step="0.5" required value="<%= values.hoursPerDay %>">
+
+        <label for="startDate">Start date</label>
+        <input id="startDate" name="startDate" type="date" required value="<%= values.startDate %>">
+
+        <button type="submit">Calculate</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>How it is calculated</h2>
+      <p>Total hours = episodes × episode length ÷ 60. Days needed = total hours ÷ hours per day, rounded up. The start date is day one.</p>
+      <p>JSON version: <a href="/api/calculate?episodes=16&amp;episodeLengthMin=90&amp;hoursPerDay=3&amp;startDate=2026-12-14">/api/calculate</a></p>
+    </section>
+<%- include('partials/footer') %>

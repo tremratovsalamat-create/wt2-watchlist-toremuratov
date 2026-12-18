@@ -1,0 +1,18 @@
+<%- include('partials/header', { title: 'Home' }) %>
+    <header>
+      <h1>Movie and TV Watchlist</h1>
+      <p>Variant <%= student.variant %> · keep track of what to watch, what you are watching and what you finished.</p>
+    </header>
+
+    <section>
+      <h2>What you can do</h2>
+      <p>Save movies and series with genres, year, status and rating. Search and filter the list, and estimate how many days a series will take with the binge-time calculator.</p>
+      <ul class="links">
+        <li><a href="/shows">Browse the watchlist</a></li>
+        <li><a href="/shows/new">Add a show</a></li>
+        <li><a href="/calculator">Binge-time calculator</a></li>
+        <li><a href="/api/shows">JSON: all shows</a></li>
+        <li><a href="/about">About this project</a></li>
+      </ul>
+    </section>
+<%- include('partials/footer') %>

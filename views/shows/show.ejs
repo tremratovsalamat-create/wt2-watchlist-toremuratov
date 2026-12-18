@@ -1,0 +1,29 @@
+<%- include('../partials/header', { title: item.title }) %>
+    <header>
+      <h1><%= item.title %></h1>
+      <p><%= item.type %> · <%= item.genres.join(', ') %> · <%= item.year %></p>
+    </header>
+
+    <% if (locals.msg) { %><div class="flash" role="status"><%= msg %></div><% } %>
+
+    <section>
+      <dl class="details">
+        <dt>Status</dt><dd><span class="badge status-<%= item.status %>"><%= item.status %></span></dd>
+        <dt>Rating</dt><dd><%= item.rating == null ? 'Not rated' : item.rating + '/10' %></dd>
+        <dt>Episodes</dt><dd><%= item.episodes %> × <%= item.episodeLengthMin %> min</dd>
+        <dt>Total watch time</dt><dd><%= totalTime %></dd>
+        <dt>Notes</dt><dd><%= item.notes || '–' %></dd>
+        <dt>Added</dt><dd><%= item.createdAt %></dd>
+        <dt>Updated</dt><dd><%= item.updatedAt %></dd>
+      </dl>
+      <p><a href="<%= calculatorUrl %>">Estimate how long it takes (2 hours a day)</a></p>
+
+      <div class="actions">
+        <a class="button-link" href="/shows/<%= item.id %>/edit">Edit</a>
+        <form method="post" action="/shows/<%= item.id %>/delete" data-confirm="Delete this show?">
+          <button class="danger" type="submit">Delete</button>
+        </form>
+        <a href="/shows">Back to the list</a>
+      </div>
+    </section>
+<%- include('../partials/footer') %>
